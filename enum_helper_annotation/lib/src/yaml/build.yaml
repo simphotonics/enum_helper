@@ -1,0 +1,18 @@
+# User configurable options of enum_helper_builder.
+#
+# To customize builder options copy this
+#  file to the root directory of the package
+#  with annotated enumerations, amend the options below, and
+#  use the command:
+#  $ dart run build_runner build --verbose
+targets:
+  $default:
+    builders:
+      enum_helper_builder|enum_helper_builder:
+        enabled: true
+        options:
+          input_files: 'lib/src/enum/*.dart'
+          output_files: 'lib/src/extension/(*)_helper.dart'
+          header: '' # Added below the "DO NOT MODIFY ..." message.
+          footer: '' # Added at the bottom of the file.
+          root: ''

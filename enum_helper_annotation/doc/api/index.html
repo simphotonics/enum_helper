@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
+  <meta name="description" content="enum_helper_annotation API docs, for the Dart programming language.">
+  <title>enum_helper_annotation - Dart API docs</title>
+
+
+  
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  
+  <link rel="stylesheet" href="static-assets/github.css?v1">
+  <link rel="stylesheet" href="static-assets/styles.css?v1">
+  <link rel="icon" href="static-assets/favicon.png?v1">
+  
+</head>
+
+<body data-base-href="" data-using-base-href="false" class="light-theme">
+<div id="overlay-under-drawer"></div>
+<header id="title">
+  <span id="sidenav-left-toggle" class="material-symbols-outlined" role="button" tabindex="0">menu</span>
+  <ol class="breadcrumbs gt-separated dark hidden-xs">
+    <li class="self-crumb">enum_helper_annotation package</li>
+  </ol>
+  <div class="self-name">enum_helper_annotation</div>
+  <form class="search navbar-right" role="search">
+    <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+  <button class="toggle" id="theme-button" title="Toggle between light and dark mode" aria-label="Light and dark mode toggle">
+    <span id="dark-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      dark_mode
+    </span>
+    <span id="light-theme-button" class="material-symbols-outlined" aria-hidden="true">
+      light_mode
+    </span>
+  </button>
+</header>
+<main>
+  <div id="dartdoc-main-content" class="main-content">
+      
+<section class="desc markdown">
+  <h1 id="enum-helper">Enum Helper</h1>
+<h2 id="motivation">Motivation</h2>
+<p>Consider the following enumeration:</p>
+<pre class="language-Dart"><code class="language-Dart">enum Mode{dark, light}
+</code></pre>
+<p>To make code that uses and enum shorter and easier to read, I often find myself converting the enum above to an "enhanced enum" by adding the following getters:</p>
+<pre class="language-Dart"><code class="language-Dart">enum Mode{
+  dark,
+  light;
+  bool get isLight =&gt; this == Mode.light;
+  bool get isDark =&gt; this == Mode.dark;
+}
+</code></pre>
+<p>When dealing with many enumerations or enumerations with many values this
+task quickly becomes tedious and is better delegated to a builder.</p>
+<h2 id="usage">Usage</h2>
+<p>Add <a href="https://"><code>enum_helper_annotation</code></a> as a dependency
+in your <code>pubspec.yaml</code> file. The package provides
+the class <code>AddEnumHelper</code> and the constant <code>addEnumHelper</code> which can used to
+annotate enumerations:</p>
+<pre class="language-Dart"><code class="language-Dart">@addEnumHelper
+enum Mode{dark, light}
+</code></pre>
+<p>The build process is initiated using the command:</p>
+<pre class="language-dart"><code>$ dart run build_runner build --verbose
+</code></pre>
+<p>For each annotated enumeration the builder generates a separate file
+containing an extension that provides Boolean getters. For the example
+above the generated file is
+<code>lib/src/extension/mode_helper.dart</code> and contains the extension:</p>
+<pre class="language-Dart"><code class="language-Dart">import 'package:sample/src/enum/mode.dart';
+extension ModeHelper on Mode{
+  /// Returns `true` if `this` is `Mode.dark`,
+  /// and `false` otherwise.
+  bool get isDark =&gt; this == Mode.dark;
+
+  /// Returns `true` if `this` is `Mode.light`,
+  /// and `false` otherwise.
+  bool get isLight =&gt; this == Mode.light;
+}
+</code></pre>
+<p>By default, generated files are written to the folder: <code>src/extension</code>, but
+this can be configured (see next section).</p>
+<h2 id="builder-setup">Builder Setup</h2>
+<p>The make the builder available add
+the package <a href="https://">enum_helper_builder</a> as a <code>dev</code>
+dependency in your <code>pubspec.yaml</code> file.</p>
+<p>To customize builder options copy the file <code>build.yaml</code>
+to the root folder of
+your project. For completion it is listed below:</p>
+<pre class="language-Yaml"><code class="language-Yaml">targets:
+  $default:
+    builders:
+      enum_helper_builder|enum_helper_builder:
+        enabled: true
+        options:
+          input_files: 'lib/src/enum/*.dart'
+          output_files: 'lib/src/extension/(*)_helper.dart'
+          header: '' # Added below the "DO NOT MODIFY ..." message.
+          footer: '' # Added at the bottom of the file.
+          root: ''
+
+</code></pre>
+<h2 id="tips-and-tricks">Tips and Tricks</h2>
+<ul>
+<li>
+<p>By default the folder <code>lib/src/enum</code> is searched for annotated enumerations.
+To change this modify the entry: <code>input_files</code> in your copy of <code>build.yaml</code>.</p>
+</li>
+<li>
+<p>The generated extension contains a package import referencing the enum. If
+your project uses the lint: <code>prefer_relative_imports</code>, you can specify the
+line: <code>// ignore_for_file: prefer_relative_imports;</code>
+as header to silence
+possible warnings.</p>
+</li>
+</ul>
+<h2 id="features-and-bugs">Features and bugs</h2>
+<p>Please file feature requests and bugs at the <a href="https://github.com/simphotonics/enum_helper/issues">issue tracker</a>.</p>
+</section>
+
+
+      <section class="summary">
+          <h2>Libraries</h2>
+        <dl>
+          <dt id="enum_helper_annotation">
+  <span class="name"><a href="enum_helper_annotation/">enum_helper_annotation</a></span> 
+
+</dt>
+<dd>
+</dd>
+
+        </dl>
+      </section>
+  </div> <!-- /.main-content -->
+  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+<header id="header-search-sidebar" class="hidden-l">
+  <form class="search-sidebar" role="search">
+    <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
+  </form>
+</header>
+<ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
+    <li class="self-crumb">enum_helper_annotation package</li>
+</ol>
+
+    <h5 class="hidden-xs"><span class="package-name">enum_helper_annotation</span> <span class="package-kind">package</span></h5>
+    <ol>
+      <li class="section-title">Libraries</li>
+      <li><a href="enum_helper_annotation/">enum_helper_annotation</a></li>
+</ol>
+
+  </div>
+  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  </div>
+</main>
+<footer>
+  <span class="no-break">
+    enum_helper_annotation
+      1.0.0
+  </span>
+  
+</footer>
+
+
+<script src="static-assets/highlight.pack.js?v1"></script>
+<script src="static-assets/docs.dart.js"></script>
+
+</body>
+</html>
+
