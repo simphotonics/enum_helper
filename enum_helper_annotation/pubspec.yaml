@@ -1,13 +1,19 @@
 name: enum_helper_annotation
 
-description: Annotations used with enum_helper_builder. 
+description: Annotations used with enum_helper_builder.
 
 version: 1.0.0
 
+homepage: https://github.com/simphotonics/enum_helper_annotation
+
+topics:
+  - annotation
+  - builder
+  - enumeration
+  - source-code-generator
+
 environment:
   sdk: '^3.13.0'
-
-dependencies:
 
 dev_dependencies:
   lints: ^6.1.0

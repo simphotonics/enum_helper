@@ -81,7 +81,8 @@ targets:
 
 ## Tips and Tricks
 * By default the folder `lib/src/enum` is searched for annotated enumerations.
-  To change this modify the entry: `input_files` in your copy of `build.yaml`.
+  To change this modify the entry: `input_files` in your copy of
+  [`build.yaml`][build.yaml].
 
 * The generated extension contains a package import referencing the enum. If
 your project uses the lint: `prefer_relative_imports`, you can specify the
@@ -96,6 +97,8 @@ Please file feature requests and bugs at the [issue tracker].
 [issue tracker]: https://github.com/simphotonics/enum_helper/issues
 
 [builder]: https://github.com/dart-lang/build
+
+[build.yaml]: https://github.com/simphotonics/enum_helper/blob/main/enum_helper_annotation/lib/src/yaml/build.yaml
 
 [enum_helper_annotation]: https://pub.dev/packages/enum_helper_annotation
 
