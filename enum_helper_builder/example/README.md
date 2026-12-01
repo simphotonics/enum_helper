@@ -27,7 +27,8 @@ extension ModeHelper on Mode{
 }
 ```
 
-To configure the builder see: .
+To configure the builder see [ReadMe]. 
 
 [enum_helper_builder]: https://pub.dev/packages/enum_helper_builder
 
+[Readme]: https://github.com/simphotonics/enum_helper/blob/main/enum_helper_annotation/README.md
