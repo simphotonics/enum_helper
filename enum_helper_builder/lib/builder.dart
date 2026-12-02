@@ -1,7 +1,7 @@
 import 'package:build/build.dart';
 import 'package:merging_builder/merging_builder.dart';
 
-import '../generator/enum_helper_generator.dart';
+import 'src/generator/enum_helper_generator.dart';
 
 /// Defines a standalone builder.
 Builder enumHelperBuilder(BuilderOptions options) {

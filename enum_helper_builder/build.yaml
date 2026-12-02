@@ -1,6 +1,6 @@
 builders:
   enum_helper_builder:
-    import: "package:researcher_builder/builder.dart"
+    import: "package:enum_helper_builder/builder.dart"
     builder_factories: ["enumHelperBuilder"]
     build_extensions: {"lib/$lib$": ["*.dart"]}
     auto_apply: root_package

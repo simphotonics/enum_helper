@@ -1,6 +1,7 @@
 import 'package:analyzer/dart/element/element.dart' show Element, EnumElement;
 import 'package:build/build.dart' show BuildStep;
 import 'package:code_builder/code_builder.dart';
+import 'package:enum_helper_annotation/enum_helper_annotation.dart';
 import 'package:source_gen/source_gen.dart'
     show GeneratorForAnnotation, ConstantReader, InvalidGenerationSourceError;
 
@@ -82,7 +83,6 @@ class EnumHelperGenerator({
     );
 
     final sourceCode = lib.accept(DartEmitter()).toString();
-
     return sourceCode;
   }
 }

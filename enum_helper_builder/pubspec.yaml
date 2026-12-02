@@ -1,6 +1,7 @@
-name: researcher_builder
+name: enum_helper_builder
 
-description: Builds an enum extension providing Boolean getters.
+description: Builds an extension on annotated enumerations
+             providing Boolean getters.
 
 version: 1.0.0
 
@@ -20,9 +21,12 @@ dependencies:
   build: ^5.0.0
   build_config: ^1.4.0
   code_builder: ^4.13.0
+  enum_helper_annotation: ^1.0.0
   merging_builder: ^1.1.2
   quote_buffer: ^1.1.0
   source_gen: ^4.3.1
 
 dev_dependencies:
   lints: ^6.1.0
+  build_test: ^3.5.23
+  test: ^1.33.0
